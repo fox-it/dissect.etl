@@ -281,7 +281,7 @@ class Event:
         instance_values = ((key, value) for key, value in struct_events.items() if isinstance(value, Structure))
         for key, value in instance_values:
             if hasattr(value, "sid"):
-                update_event[key] = read_sid(value.sid.dumps())
+                update_event[key] = read_sid(bytes(value.sid))
 
         event_values.update(struct_events)
         event_values.update(update_event)

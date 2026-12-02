@@ -108,7 +108,7 @@ def create_extended_item_header(**kwargs: dict) -> EventHeaderExtendedDataItem:
         kwargs.pop("Size")
     else:
         size = data_size + 8
-    return c_etl.EventHeaderExtendedDataItemHeader(Size=size, DataSize=data_size, Data=data, **kwargs).dumps()
+    return bytes(c_etl.EventHeaderExtendedDataItemHeader(Size=size, DataSize=data_size, Data=data, **kwargs))
 
 
 def test_event_header_extension() -> None:
